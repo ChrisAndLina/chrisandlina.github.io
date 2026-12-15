@@ -247,54 +247,66 @@ legend{font-size:13px;color:var(--soft);margin-bottom:8px}
 
 <!-- 祝福留言 -->
 <style>
-.gb-form{display:grid;gap:12px;margin-top:24px}
-.gb-form label{display:grid;gap:8px;font-size:13px;color:var(--soft)}
+.gbk{background:#E6EEE1;overflow:hidden;padding-left:0;padding-right:0}
+.gbk>.pad{padding:0 24px}
+.gb-big{font-weight:500;font-size:clamp(44px,13vw,96px);line-height:1;letter-spacing:-.045em;color:#2F4A2A;margin-top:10px}
+.gb-big .ln{display:block;white-space:nowrap}
+.gb-big .pr{color:#8FA889}
+.gb-big .roll{height:1.1em}
+.gb-big .roll i{color:#2F4A2A;padding-top:.04em}
+.gb-meta{display:flex;align-items:baseline;gap:8px;margin-top:22px;color:#4E6448;font-size:14px}
+.gb-meta .odo{font-size:34px;color:#2F4A2A}
+.mq{margin-top:26px;display:grid;gap:12px;outline:none}
+.mq-row{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;gap:12px;width:max-content;padding:10px 0;animation:mq var(--dur,40s) linear infinite}
+.mq-row.rev .mq-track{animation-direction:reverse}
+.mq.hold .mq-track,.mq:hover .mq-track,.mq:focus-within .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.wish{flex:none;width:220px;min-height:150px;border-radius:18px;padding:18px 16px 14px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;transform:rotate(var(--r,0deg));box-shadow:0 6px 18px rgba(47,74,42,.08)}
+.wish p{font-size:14px;line-height:1.7;font-weight:400;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap}
+.wish footer{display:flex;justify-content:space-between;gap:8px;margin-top:12px;font-size:12px}
+.wish footer span{color:var(--soft)}
+.wish.c1{background:#FBEADF}.wish.c2{background:#E7EEF8}.wish.c3{background:#FFF6E3}
+.mq-empty{margin:26px 24px 0;background:rgba(255,255,255,.7);border-radius:20px;padding:26px 20px;font-size:14px;color:#4E6448;text-align:center}
+.gb-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.gb-tools small{font-size:12px;color:#4E6448}
+.gb-all{display:grid;gap:10px;margin-top:16px;max-height:60vh;overflow:auto;padding-right:4px}
+.gb-all[hidden]{display:none}
+.gb-all .wish{width:auto;min-height:0;transform:none;box-shadow:none}
+.gb-all .wish p{-webkit-line-clamp:unset;display:block}
+.gb-form{display:grid;gap:12px;margin-top:30px;padding-top:26px;border-top:1px solid rgba(47,74,42,.15)}
+.gb-form label{display:grid;gap:8px;font-size:13px;color:#4E6448}
 .gb-form input,.gb-form textarea{font:500 16px var(--f);color:var(--ink);background:#fff;border:0;border-radius:14px;padding:14px 16px;width:100%}
 .gb-form textarea{min-height:110px;resize:vertical}
-.gb-form input:focus,.gb-form textarea:focus{outline:2px solid var(--ink);outline-offset:0}
+.gb-form input:focus,.gb-form textarea:focus{outline:2px solid #2F4A2A;outline-offset:0}
 .gb-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.gb-row small{font-size:12px;color:var(--soft)}
-.gb-msg{font-size:13px;color:var(--soft);min-height:1.2em}
+.gb-row small{font-size:12px;color:#4E6448}
+.gb-msg{font-size:13px;color:#4E6448;min-height:1.2em}
 .gb-msg.err{color:#C2410C}
-.gb-head{display:flex;align-items:center;justify-content:space-between;margin-top:36px}
-.gb-head p{font-size:14px;color:var(--soft)}
-.gb-nav{display:flex;gap:6px}
-.gb-nav button{width:44px;height:44px;border-radius:50%;background:#fff;font-size:18px}
-.gb-nav button:disabled{opacity:.35;cursor:default}
-.gb-list{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -24px 0;padding:0 24px 6px;scroll-padding:0 24px;scrollbar-width:none}
-.gb-list::-webkit-scrollbar{display:none}
-.wish{flex:none;width:min(78%,300px);scroll-snap-align:start;background:#fff;border-radius:20px;padding:22px 20px 18px;display:flex;flex-direction:column;justify-content:space-between;min-height:190px}
-.wish p{font-size:15px;line-height:1.75;font-weight:400;white-space:pre-wrap;overflow-wrap:anywhere}
-.wish footer{display:flex;justify-content:space-between;gap:8px;margin-top:18px;font-size:13px}
-.wish footer span{color:var(--soft)}
-.wish:nth-child(4n+2){background:#FBEDE5}.wish:nth-child(4n+3){background:#E9EFF7}.wish:nth-child(4n+4){background:#FFF8EE}
-.tint-g{background:#E6EEE1}
-.tint-g .h2{color:#2F4A2A}
-.tint-g .gb-empty{background:rgba(255,255,255,.7)}
-.gb-empty{flex:1;background:var(--bg);border-radius:20px;padding:28px 20px;font-size:14px;color:var(--soft);text-align:center}
+@media (prefers-reduced-motion:reduce){.mq-row{overflow-x:auto;-webkit-mask:none;mask:none}.mq-track{width:auto}}
 </style>
-<section class="blk tint-g" aria-labelledby="t5">
-  <p class="lab">Guestbook</p>
-  <h2 class="h2" id="t5" style="margin-top:10px">Leave a wish<span class="p">.</span></h2>
-  <p class="lead">寫下想對我們說的話。名字可以留空，也可以寫綽號。</p>
-  <form class="gb-form" id="gbForm" novalidate>
-    <label>你的名字或綽號（選填）<input id="gbName" maxlength="20" placeholder="匿名" autocomplete="nickname"></label>
-    <label>祝福<textarea id="gbText" maxlength="300" required></textarea></label>
-    <div class="gb-row">
-      <button class="btn" type="submit" id="gbSend">送出祝福</button>
-      <small id="gbCount">0 / 300</small>
-    </div>
-    <p class="gb-msg" id="gbMsg" role="status"></p>
-  </form>
-  <div class="gb-head">
-    <p id="gbTotal">大家的祝福</p>
-    <div class="gb-nav">
-      <button type="button" id="gbPrev" aria-label="上一則">←</button>
-      <button type="button" id="gbNext" aria-label="下一則">→</button>
-    </div>
+<section class="blk gbk" aria-labelledby="t5">
+  <div class="pad">
+    <p class="lab">Guestbook</p>
+    <h2 class="gb-big" id="t5" aria-label="Leave a wish"><span class="ln">Leave a</span><span class="ln" aria-hidden="true"><span class="pr">(<span class="roll" id="gbRoll"></span>)</span></span></h2>
+    <p class="gb-meta"><span class="odo" id="gbOdo" aria-hidden="true"></span><span id="gbNLabel">則祝福</span></p>
   </div>
-  <div class="gb-list" id="gbList" tabindex="0" aria-label="所有祝福留言，可左右滑動">
-    <div class="gb-empty">讀取祝福中…</div>
+  <div class="mq" id="mq" tabindex="0" aria-label="祝福留言跑馬燈，按住可暫停"></div>
+  <div class="pad">
+    <div class="gb-tools">
+      <small id="gbHint">按住卡片可以暫停</small>
+      <button class="btn ghost" type="button" id="gbAllBtn" aria-expanded="false" aria-controls="gbAll">看全部祝福</button>
+    </div>
+    <div class="gb-all" id="gbAll" hidden></div>
+    <form class="gb-form" id="gbForm" novalidate>
+      <label>你的名字或綽號（選填）<input id="gbName" maxlength="20" placeholder="匿名" autocomplete="nickname"></label>
+      <label>祝福<textarea id="gbText" maxlength="300" required></textarea></label>
+      <div class="gb-row">
+        <button class="btn" type="submit" id="gbSend">送出祝福</button>
+        <small id="gbCount">0 / 300</small>
+      </div>
+      <p class="gb-msg" id="gbMsg" role="status"></p>
+    </form>
   </div>
 </section>
 </main>
@@ -535,36 +547,49 @@ $("form").addEventListener("submit", async e=>{
 });
 
 /* ---- 祝福留言 ---- */
-const gbList = $("gbList"), gbMsg = $("gbMsg"), gbSend = $("gbSend");
-let gbDb = null, gbLocal = [], gbTimer = 0;
+const gbMsg = $("gbMsg"), gbSend = $("gbSend"), mq = $("mq"), gbAll = $("gbAll");
+let gbDb = null, gbLocal = [], gbTimer = 0, gbSig = "";
+makeRoll($("gbRoll"), ["wish","note","cheer"]);
+odo($("gbOdo"), "0");
 const fmt = ms => { const d = new Date(ms); return `${d.getMonth()+1}/${d.getDate()}`; };
+function wishCard(w, i, tilt){
+  const card = document.createElement("article");
+  card.className = "wish" + (i%4 ? " c"+(i%4) : "");
+  if(tilt) card.style.setProperty("--r", (((i*37)%7)-3)*0.6 + "deg");
+  const p = document.createElement("p"); p.textContent = String(w.text||"");
+  const f = document.createElement("footer");
+  const n = document.createElement("b"); n.textContent = String(w.name||"").trim() || "匿名";
+  const t = document.createElement("span"); t.textContent = typeof w.at==="number" && w.at ? fmt(w.at) : "";
+  f.append(n,t); card.append(p,f); return card;
+}
 function renderWishes(items){
-  gbList.textContent = "";
-  $("gbTotal").textContent = items.length ? `大家的祝福（${items.length}）` : "大家的祝福";
+  const sig = JSON.stringify(items.map(w=>[w.at,w.text]));
+  if(sig === gbSig) return; gbSig = sig;
+  odo($("gbOdo"), String(items.length));
+  mq.textContent = ""; gbAll.textContent = "";
+  $("gbAllBtn").hidden = items.length < 2; $("gbHint").hidden = !items.length;
   if(!items.length){
-    const e = document.createElement("div"); e.className = "gb-empty";
-    e.textContent = "還沒有人留言，當第一個送上祝福的人吧。"; gbList.append(e); navState(); return;
+    const e = document.createElement("div"); e.className = "mq-empty";
+    e.textContent = "還沒有人留言，你的祝福會第一個出現在這裡。"; mq.append(e); return;
   }
-  for(const w of items){
-    const card = document.createElement("article"); card.className = "wish";
-    const p = document.createElement("p"); p.textContent = String(w.text||"");
-    const f = document.createElement("footer");
-    const n = document.createElement("b"); n.textContent = String(w.name||"").trim() || "匿名";
-    const t = document.createElement("span"); t.textContent = typeof w.at==="number" ? fmt(w.at) : "";
-    f.append(n,t); card.append(p,f); gbList.append(card);
-  }
-  navState();
+  items.forEach((w,i)=>gbAll.append(wishCard(w,i,false)));
+  const rows = items.length >= 4 ? [items.filter((_,i)=>i%2===0), items.filter((_,i)=>i%2===1)] : [items];
+  rows.forEach((list, r)=>{
+    let fill = list.slice(); while(fill.length < 6) fill = fill.concat(list);
+    const row = document.createElement("div"); row.className = "mq-row" + (r ? " rev" : "");
+    const track = document.createElement("div"); track.className = "mq-track";
+    track.style.setProperty("--dur", Math.max(24, fill.length*6) + "s");
+    [...fill, ...fill].forEach((w,i)=>{ const c = wishCard(w, i + r*2, true); if(i >= fill.length) c.setAttribute("aria-hidden","true"); track.append(c); });
+    row.append(track); mq.append(row);
+  });
 }
-function navState(){
-  const max = gbList.scrollWidth - gbList.clientWidth - 2;
-  $("gbPrev").disabled = gbList.scrollLeft <= 2;
-  $("gbNext").disabled = gbList.scrollLeft >= max;
-}
-const step = dir => { const c = gbList.querySelector(".wish"); gbList.scrollBy({left: dir*((c?c.offsetWidth:260)+10), behavior: reduce?"auto":"smooth"}); };
-$("gbPrev").addEventListener("click", ()=>step(-1));
-$("gbNext").addEventListener("click", ()=>step(1));
-gbList.addEventListener("scroll", navState, {passive:true});
-gbList.addEventListener("keydown", e=>{ if(e.key==="ArrowRight"){e.preventDefault();step(1);} if(e.key==="ArrowLeft"){e.preventDefault();step(-1);} });
+mq.addEventListener("pointerdown", ()=>mq.classList.add("hold"));
+["pointerup","pointercancel","pointerleave"].forEach(ev=>mq.addEventListener(ev, ()=>mq.classList.remove("hold")));
+$("gbAllBtn").addEventListener("click", e=>{
+  gbAll.hidden = !gbAll.hidden;
+  e.currentTarget.setAttribute("aria-expanded", String(!gbAll.hidden));
+  e.currentTarget.textContent = gbAll.hidden ? "看全部祝福" : "收起";
+});
 $("gbText").addEventListener("input", e=>{ $("gbCount").textContent = `${e.target.value.length} / 300`; });
 
 function localMode(){
@@ -599,7 +624,6 @@ $("gbForm").addEventListener("submit", async e=>{
     else { gbLocal.unshift(item); renderWishes(gbLocal); }
     $("gbText").value = ""; $("gbCount").textContent = "0 / 300";
     gbMsg.className = "gb-msg"; gbMsg.textContent = "收到你的祝福了，謝謝！";
-    gbList.scrollTo({left:0});
   }catch(err){
     gbMsg.className = "gb-msg err";
     gbMsg.textContent = err && err.code==="invalid_argument" ? "你目前的權限只能閱讀留言，無法送出。" : "沒有送出成功，請再試一次。";
