@@ -42,12 +42,15 @@ a{color:inherit;text-decoration:none}
 .snd i{width:2px;height:12px;background:var(--ink);margin:0 1.5px;transform:scaleY(.3);transform-origin:bottom}
 .snd.on i{animation:eq 1s ease-in-out infinite}.snd.on i:nth-child(2){animation-delay:-.35s}.snd.on i:nth-child(3){animation-delay:-.7s}
 @keyframes eq{50%{transform:scaleY(1)}}
-.top .btn{min-height:40px;padding:0 16px;font-size:13px}
+.top .btn{min-height:40px;padding:0 14px;font-size:13px;white-space:nowrap}
+.top .wishbtn{background:#E6EEE1;color:#2F4A2A}
+@media (max-width:360px){.top .btn{padding:0 11px;font-size:12px}.mark{font-size:13px}}
 </style>
 <header class="top">
   <span class="mark">Chris &amp; Lina</span>
   <div class="top-r">
     <button class="snd" id="snd" aria-label="播放音樂" hidden><i></i><i></i><i></i></button>
+    <a class="btn wishbtn" href="#wish">Leave a wish</a>
     <a class="btn" href="#rsvp">回覆出席</a>
   </div>
 </header>
@@ -285,7 +288,7 @@ legend{font-size:13px;color:var(--soft);margin-bottom:8px}
 .gb-msg.err{color:#C2410C}
 @media (prefers-reduced-motion:reduce){.mq-row{overflow-x:auto;-webkit-mask:none;mask:none}.mq-track{width:auto}}
 </style>
-<section class="blk gbk" aria-labelledby="t5">
+<section class="blk gbk" id="wish" aria-labelledby="t5">
   <div class="pad">
     <p class="lab">Guestbook</p>
     <h2 class="gb-big" id="t5" aria-label="Leave a wish"><span class="ln">Leave a</span><span class="ln" aria-hidden="true"><span class="pr">(<span class="roll" id="gbRoll"></span>)</span></span></h2>
