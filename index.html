@@ -564,7 +564,7 @@ const gbMsg = $("gbMsg"), gbSend = $("gbSend"), mq = $("mq"), gbAll = $("gbAll")
 let gbDb = null, gbLocal = [], gbTimer = 0, gbSig = "";
 makeRoll($("gbRoll"), ["wish","note","cheer"]);
 odo($("gbOdo"), "0");
-const fmt = ms => { const d = new Date(ms); return `${d.getMonth()+1}/${d.getDate()}`; };
+const fmt = ms => { const d = new Date(ms); return `${d.getMonth()+1}月${d.getDate()}日`; };
 function wishCard(w, i, tilt){
   const card = document.createElement("article");
   card.className = "wish" + (i%4 ? " c"+(i%4) : "");
