@@ -590,7 +590,7 @@ function renderWishes(items){
   const rows = items.length >= 2 ? [items.filter((_,i)=>i%2===0), items.filter((_,i)=>i%2===1)] : [items, items];
   rows.forEach((list, r)=>{
     let fill = list.slice(); while(fill.length < 6) fill = fill.concat(list);
-    const row = document.createElement("div"); row.className = "mq-row" + (r ? " rev" : "");
+    const row = document.createElement("div"); row.className = "mq-row" + (r ? "" : " rev");  // 第一排往右、第二排往左
     const track = document.createElement("div"); track.className = "mq-track";
     track.style.setProperty("--dur", Math.max(24, fill.length*6) + "s");
     [...fill, ...fill].forEach((w,i)=>{ const c = wishCard(w, i + r*2, true); if(i >= fill.length) c.setAttribute("aria-hidden","true"); track.append(c); });
