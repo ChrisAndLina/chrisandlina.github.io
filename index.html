@@ -387,7 +387,7 @@ function makeRoll(el, words){
     const a = it[k]; k = (k+1)%it.length; const b = it[k];
     a.classList.remove("in"); a.classList.add("out");
     b.classList.remove("out"); void b.offsetWidth; b.classList.add("in");
-    setTimeout(()=>a.classList.remove("out"), 900);
+    setTimeout(()=>{ a.style.transition = "none"; a.classList.remove("out"); void a.offsetWidth; a.style.transition = ""; }, 900);
   }, 2200);
 }
 document.querySelectorAll(".roll[data-w]").forEach(el=>makeRoll(el, scenes[+el.dataset.w].words));
