@@ -638,13 +638,18 @@ $("gbForm").addEventListener("submit", async e=>{
   }
 });
 
-/* ---- 音樂 ---- */
+/* ---- 音樂：賓客第一次碰到畫面就開始播放，右上聲音鍵可開關 ---- */
 if(CONFIG.music){
-  const a = $("bgm"), b = $("snd"); a.src = CONFIG.music; b.hidden = false;
-  b.addEventListener("click", ()=>{
-    if(a.paused) a.play().then(()=>{ b.classList.add("on"); b.setAttribute("aria-label","暫停音樂"); }).catch(()=>{});
-    else { a.pause(); b.classList.remove("on"); b.setAttribute("aria-label","播放音樂"); }
-  });
+  const a = $("bgm"), b = $("snd"); a.src = CONFIG.music; a.preload = "auto"; b.hidden = false;
+  const setUI = on => { b.classList.toggle("on", on); b.setAttribute("aria-label", on ? "關閉音樂" : "播放音樂"); };
+  const play = () => a.play().then(()=>setUI(true)).catch(()=>setUI(false));
+  b.addEventListener("click", ()=>{ if(a.paused) play(); else { a.pause(); setUI(false); } });
+  const kick = e => {
+    ["pointerdown","touchend","click","keydown"].forEach(t=>removeEventListener(t, kick, true));
+    if(e.target && e.target.closest && e.target.closest("#snd")) return;  // 直接按聲音鍵就交給按鈕處理
+    if(a.paused) play();
+  };
+  ["pointerdown","touchend","click","keydown"].forEach(t=>addEventListener(t, kick, true));
 }
 }
 </script>
