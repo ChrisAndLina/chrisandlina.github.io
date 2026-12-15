@@ -574,7 +574,8 @@ function renderWishes(items){
     e.textContent = "還沒有人留言，你的祝福會第一個出現在這裡。"; mq.append(e); return;
   }
   items.forEach((w,i)=>gbAll.append(wishCard(w,i,false)));
-  const rows = items.length >= 4 ? [items.filter((_,i)=>i%2===0), items.filter((_,i)=>i%2===1)] : [items];
+  // 一律兩排：留言夠多時交錯分配，只有一則時兩排都放它
+  const rows = items.length >= 2 ? [items.filter((_,i)=>i%2===0), items.filter((_,i)=>i%2===1)] : [items, items];
   rows.forEach((list, r)=>{
     let fill = list.slice(); while(fill.length < 6) fill = fill.concat(list);
     const row = document.createElement("div"); row.className = "mq-row" + (r ? " rev" : "");
