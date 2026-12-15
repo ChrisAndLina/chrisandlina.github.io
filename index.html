@@ -168,7 +168,7 @@ a{color:inherit;text-decoration:none}
   </div>
   <div class="acts">
     <a class="btn" id="gcal" target="_blank" rel="noopener">加入 Google 日曆</a>
-    <button class="btn ghost" id="ics" type="button">加入 iPhone 行事曆</button>
+    <a class="btn ghost" id="ics" href="https://chrisandlina.github.io/wedding.ics">加入 iPhone 行事曆</a>
   </div>
 </section>
 
@@ -497,14 +497,9 @@ cdObs.observe($("cd"));
 const ev = {t:"Chris & Lina 婚宴", d:"11:30 迎賓、12:00 開席。餐廳旁設有停車場。", l:"川門子 桃園市蘆竹區"};
 $("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(ev.t)
   +"&dates=20270612T033000Z/20270612T070000Z&details="+encodeURIComponent(ev.d)+"&location="+encodeURIComponent(ev.l);
-$("ics").addEventListener("click", ()=>{
-  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ChrisLina//Wedding//ZH","BEGIN:VEVENT","UID:chris-lina-20270612","DTSTAMP:20261215T000000Z",
-    "DTSTART:20270612T033000Z","DTEND:20270612T070000Z","SUMMARY:"+ev.t,"DESCRIPTION:"+ev.d,"LOCATION:"+ev.l,
-    "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:明天是 Chris & Lina 的婚宴","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
-  const a = document.createElement("a");
-  a.href = "data:text/calendar;charset=utf-8,"+encodeURIComponent(ics); a.download = "Chris-Lina-Wedding.ics";
-  document.body.appendChild(a); a.click(); a.remove();
-});
+// iPhone：直接連到網站上的 .ics 檔，Safari 會跳出「加入行事曆」
+// 在 LINE 內建瀏覽器裡改用 Safari 開啟，LINE 自己的瀏覽器不支援加入行事曆
+if(/\bLine\//i.test(navigator.userAgent)) $("ics").href += "?openExternalBrowser=1";
 
 /* ---- 交通 ---- */
 const routes = [
