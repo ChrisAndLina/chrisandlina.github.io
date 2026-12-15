@@ -29,6 +29,8 @@ a{color:inherit;text-decoration:none}
 .loader.done{transform:translateY(-100%)}
 .loader b{font-weight:500;font-size:clamp(96px,30vw,220px);line-height:.8;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .loader span{font-size:13px;color:var(--soft);margin-bottom:8px}
+.loader b.land{animation:land .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes land{0%{transform:translateY(12%);opacity:.3}100%{transform:none;opacity:1}}
 </style>
 <div class="loader" id="loader" aria-hidden="true"><b id="ld">0</b><span>Chris &amp; Lina</span></div>
 
@@ -348,15 +350,15 @@ const ease = t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 
 /* ---- 讀取畫面 ---- */
 const loader = $("loader"), ld = $("ld");
-const t0 = performance.now(), dur = reduce ? 1 : 1700;
+const t0 = performance.now(), dur = reduce ? 1 : 2600;
 (function count(now){
   const p = clamp((now - t0)/dur);
   ld.textContent = Math.round(ease(p)*612);
   if(p<1) requestAnimationFrame(count);
-  else { ld.textContent = "6.12"; setTimeout(finishLoad, reduce ? 0 : 700); }
+  else { ld.textContent = "6.12"; ld.classList.add("land"); setTimeout(finishLoad, reduce ? 0 : 1500); }
 })(t0);
 function finishLoad(){ if(loader.classList.contains("done")) return; ld.textContent = "6.12"; loader.classList.add("done"); start(); }
-setTimeout(finishLoad, dur + 1800);
+setTimeout(finishLoad, dur + 2800);
 
 /* ---- 場景文字 ---- */
 const scenes = [
