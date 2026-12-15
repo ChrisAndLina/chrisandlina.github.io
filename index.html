@@ -348,15 +348,15 @@ const ease = t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 
 /* ---- 讀取畫面 ---- */
 const loader = $("loader"), ld = $("ld");
-const t0 = performance.now(), dur = reduce ? 1 : 1500;
+const t0 = performance.now(), dur = reduce ? 1 : 1700;
 (function count(now){
   const p = clamp((now - t0)/dur);
-  ld.textContent = Math.round(ease(p)*100);
+  ld.textContent = Math.round(ease(p)*612);
   if(p<1) requestAnimationFrame(count);
-  else setTimeout(finishLoad, 150);
+  else { ld.textContent = "6.12"; setTimeout(finishLoad, reduce ? 0 : 700); }
 })(t0);
-function finishLoad(){ if(loader.classList.contains("done")) return; ld.textContent = "100"; loader.classList.add("done"); start(); }
-setTimeout(finishLoad, dur + 1200);
+function finishLoad(){ if(loader.classList.contains("done")) return; ld.textContent = "6.12"; loader.classList.add("done"); start(); }
+setTimeout(finishLoad, dur + 1800);
 
 /* ---- 場景文字 ---- */
 const scenes = [
