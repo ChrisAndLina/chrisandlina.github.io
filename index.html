@@ -501,7 +501,8 @@ $("tr").innerHTML = routes.map(([t,ls])=>`<details><summary>${t}</summary>${ls.m
 
 /* ---- 後端：放在 Google Apps Script 時會寫進試算表 ---- */
 const INGAS = typeof google !== "undefined" && google.script && google.script.run;
-const USEAPI = !INGAS && !!CONFIG.api && !window.claude;
+// 只有放在正式網址（https）時才連到試算表；本機測試檔（file://）一律不寫入
+const USEAPI = !INGAS && !!CONFIG.api && !window.claude && location.protocol === "https:";
 const GAS = INGAS || USEAPI;
 async function api(fn, arg){
   if(fn === "getWishes"){
