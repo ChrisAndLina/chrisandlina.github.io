@@ -425,9 +425,9 @@ function measure(){ W = innerWidth; H = innerHeight; $("stage").style.perspectiv
 const L = [
   (i,t)=>{ const [fx,fy,z]=field[i]; return [fx*W*1.05, fy*H + Math.sin(t*.6+i)*10, z, 0, (i%2?6:-6)+Math.sin(t*.4+i)*3, 1, 1]; },
   (i,t)=>{ const g=cw*1.12, tot=g*N; let x=((i*g - t*38) % tot + tot) % tot - tot/2 + g/2; return [x, H*.17, 0, 0, 0, 1, 1]; },
-  (i,t)=>{ const m=W<700, R=m ? W*.42 : cw*2.05, a=i/N*Math.PI*2 + t*.32; const dg=((a*180/Math.PI)%360+540)%360-180;
+  (i,t)=>{ const m=W<700, R=m ? W*.4 : cw*2.05, a=i/N*Math.PI*2 + t*.32; const dg=((a*180/Math.PI)%360+540)%360-180;
            // 手機上把環縮小、稍微從上方俯看，才看得出是一個圓
-           return [Math.sin(a)*R, H*.17 + Math.cos(a)*R*(m?.28:.12), Math.cos(a)*R - R, dg, 0, m?.85:1, .35 + .65*(Math.cos(a)+1)/2]; },
+           return [Math.sin(a)*R, H*.15 + Math.cos(a)*R*(m?.5:.16), Math.cos(a)*R - R, dg, 0, m?.72:1, .3 + .7*(Math.cos(a)+1)/2]; },
   (i,t)=>{ const cols=W<640?3:5, rows=Math.ceil(N/cols), cell=Math.min((W-48)/cols, 150, H*.56/(rows*1.3)), s=cell/cw*.9, r=Math.floor(i/cols), c=i%cols;
            return [(c-(cols-1)/2)*cell, H*.19 + (r-(rows-1)/2)*cell*1.3 + Math.sin(t*1.2 + c*.6 + r*.4)*4, 0, 0, 0, s, 1]; },
   (i,t)=>{ const k=N-1-i; return [Math.sin(i*1.7)*10, H*.17 + Math.cos(i*1.3)*8 - k*2, -k*4, 0, (i-N/2)*2.4, 1.25, 1]; }
