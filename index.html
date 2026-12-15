@@ -274,7 +274,7 @@ legend{font-size:13px;color:var(--soft);margin-bottom:8px}
 .gb-all[hidden]{display:none}
 .gb-all .wish{width:auto;min-height:0;transform:none;box-shadow:none}
 .gb-all .wish p{-webkit-line-clamp:unset;display:block}
-.gb-form{display:grid;gap:12px;margin-top:30px;padding-top:26px;border-top:1px solid rgba(47,74,42,.15)}
+.gb-form{display:grid;gap:12px;margin-top:26px;padding-bottom:26px;border-bottom:1px solid rgba(47,74,42,.15)}
 .gb-form label{display:grid;gap:8px;font-size:13px;color:#4E6448}
 .gb-form input,.gb-form textarea{font:500 16px var(--f);color:var(--ink);background:#fff;border:0;border-radius:14px;padding:14px 16px;width:100%}
 .gb-form textarea{min-height:110px;resize:vertical}
@@ -289,15 +289,6 @@ legend{font-size:13px;color:var(--soft);margin-bottom:8px}
   <div class="pad">
     <p class="lab">Guestbook</p>
     <h2 class="gb-big" id="t5" aria-label="Leave a wish"><span class="ln">Leave a</span><span class="ln" aria-hidden="true"><span class="pr">(<span class="roll" id="gbRoll"></span>)</span></span></h2>
-    <p class="gb-meta"><span class="odo" id="gbOdo" aria-hidden="true"></span><span id="gbNLabel">則祝福</span></p>
-  </div>
-  <div class="mq" id="mq" tabindex="0" aria-label="祝福留言跑馬燈，按住可暫停"></div>
-  <div class="pad">
-    <div class="gb-tools">
-      <small id="gbHint">按住卡片可以暫停</small>
-      <button class="btn ghost" type="button" id="gbAllBtn" aria-expanded="false" aria-controls="gbAll">看全部祝福</button>
-    </div>
-    <div class="gb-all" id="gbAll" hidden></div>
     <form class="gb-form" id="gbForm" novalidate>
       <label>你的名字或綽號（選填）<input id="gbName" maxlength="20" placeholder="匿名" autocomplete="nickname"></label>
       <label>祝福<textarea id="gbText" maxlength="300" required></textarea></label>
@@ -307,6 +298,15 @@ legend{font-size:13px;color:var(--soft);margin-bottom:8px}
       </div>
       <p class="gb-msg" id="gbMsg" role="status"></p>
     </form>
+    <p class="gb-meta"><span class="odo" id="gbOdo" aria-hidden="true"></span><span id="gbNLabel">則祝福</span></p>
+  </div>
+  <div class="mq" id="mq" tabindex="0" aria-label="祝福留言跑馬燈，按住可暫停"></div>
+  <div class="pad">
+    <div class="gb-tools">
+      <small id="gbHint">按住卡片可以暫停</small>
+      <button class="btn ghost" type="button" id="gbAllBtn" aria-expanded="false" aria-controls="gbAll">看全部祝福</button>
+    </div>
+    <div class="gb-all" id="gbAll" hidden></div>
   </div>
 </section>
 </main>
