@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chris & Lina Wedding Invitation｜2027.06.12</title>
 <meta name="description" content="2027.06.12（六）桃園蘆竹・川門子｜誠摯邀請您參加徐子軒與王湘儀的婚禮，點開回覆出席、留下祝福。">
 <meta property="og:type" content="website">
@@ -13,10 +13,653 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="refresh" content="0; url=../">
-<link rel="canonical" href="https://chrisandlina.github.io/">
-<style>body{margin:0;background:#F5F5F7}</style>
-<script>location.replace("../" + location.search + location.hash);</script>
+<meta name="claude:search" content="A kinetic, scroll-told wedding e-invitation in the style of a motion-design studio site: light grey stage, huge tight sans headlines that rise letter by letter, rolling words in parentheses, and one set of photo cards that morph from a floating field into a carousel, a 3D ring, a grid and a stack. Followed by date with odometer countdown, venue and transit, RSVP and sharing. Also called 電子喜帖.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&display=swap">
+<style>
+:root{--bg:#F5F5F7;--ink:#1D1D1F;--soft:#86868B;--line:#E2E2E6;--card:#FFFFFF;--or:#E8772E;--blue:#1F3A6E;--blue2:#2C4C86;--skyt:#E7EEF8;--peach:#FBEADF;--f:"Inter Tight","Noto Sans TC",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:500}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body></body>
+<body>
+
+<!-- ===== 讀取畫面 ===== -->
+<style>
+.loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:flex-end;justify-content:space-between;padding:24px 22px calc(22px + env(safe-area-inset-bottom));transition:transform 1s cubic-bezier(.8,0,.2,1)}
+.loader.done{transform:translateY(-100%)}
+.loader b{font-weight:500;font-size:clamp(96px,30vw,220px);line-height:.8;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.loader span{font-size:13px;color:var(--soft);margin-bottom:8px}
+.loader b.land{animation:land .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes land{0%{transform:translateY(12%);opacity:.3}100%{transform:none;opacity:1}}
+</style>
+<div class="loader" id="loader" aria-hidden="true"><b id="ld">0</b><span>Chris &amp; Lina</span></div>
+
+<!-- ===== 頂部 ===== -->
+<style>
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top))}
+.mark{font-size:15px;font-weight:600;letter-spacing:-.01em;mix-blend-mode:difference;color:#fff}
+.top-r{display:flex;align-items:center;gap:6px}
+.snd{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.snd[hidden]{display:none}
+.snd i{width:2px;height:12px;background:var(--ink);margin:0 1.5px;transform:scaleY(.3);transform-origin:bottom}
+.snd.on i{animation:eq 1s ease-in-out infinite}.snd.on i:nth-child(2){animation-delay:-.35s}.snd.on i:nth-child(3){animation-delay:-.7s}
+@keyframes eq{50%{transform:scaleY(1)}}
+.top .btn{min-height:40px;padding:0 14px;font-size:13px;white-space:nowrap}
+.top .wishbtn{background:#E6EEE1;color:#2F4A2A}
+@media (max-width:360px){.top .btn{padding:0 11px;font-size:12px}.mark{font-size:13px}}
+</style>
+<header class="top">
+  <span class="mark">Chris &amp; Lina</span>
+  <div class="top-r">
+    <button class="snd" id="snd" aria-label="播放音樂" hidden><i></i><i></i><i></i></button>
+    <a class="btn" href="#rsvp">回覆出席</a>
+    <a class="btn wishbtn" href="#wish">Leave a wish</a>
+  </div>
+</header>
+
+<!-- ===== 故事舞台：同一組照片變換排列 ===== -->
+<style>
+.story{position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1100px;background:var(--bg)}
+.cards{position:absolute;inset:0;transform-style:preserve-3d}
+.card{position:absolute;left:50%;top:50%;border-radius:10px;overflow:hidden;will-change:transform,opacity}
+.card img,.card .ph{width:100%;height:100%;object-fit:cover;display:block}
+.ph{background:var(--c);position:relative}
+.ph em{position:absolute;left:9px;bottom:7px;font-style:normal;font-size:11px;font-weight:500;color:rgba(255,255,255,.85)}
+.hls{position:absolute;inset:0;z-index:5;color:#fff;mix-blend-mode:difference;pointer-events:none}
+.hl{position:absolute;left:0;right:0;padding:0 18px;text-align:center}
+.hl.mid{top:50%;transform:translateY(-50%)}
+.hl.up{top:13%}
+.hl{visibility:hidden;transition:visibility 0s .95s}
+.hl.on{visibility:visible;transition-delay:0s}
+.big{font-weight:500;font-size:clamp(40px,13vw,108px);line-height:.92;letter-spacing:-.045em}
+.ln{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.14em;white-space:nowrap}
+.ch{display:inline-block;transform:translateY(125%);transition:transform .8s cubic-bezier(.7,0,.15,1);transition-delay:calc(var(--d)*22ms)}
+.hl.on .ch{transform:none}
+.hl.past .ch{transform:translateY(-125%);transition-delay:calc(var(--d)*12ms)}
+.pr{display:inline-flex;align-items:baseline}
+.roll{display:inline-grid;overflow:hidden;height:.98em;vertical-align:bottom}
+.roll i{font-style:normal;grid-area:1/1;text-align:center;padding:0 .04em;transform:translateY(125%);transition:transform .85s cubic-bezier(.7,0,.15,1)}
+.roll i.in{transform:none}.roll i.out{transform:translateY(-125%)}
+.sub{margin:22px auto 0;max-width:30em;font-size:14px;line-height:1.7;font-weight:500;opacity:0;transform:translateY(10px);transition:opacity .6s .35s,transform .6s .35s}
+.hl.on .sub{opacity:1;transform:none}
+.hint{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));z-index:6;text-align:center;font-size:12px;color:var(--soft);transition:opacity .4s}
+.hint::after{content:"";display:block;width:1px;height:28px;background:var(--soft);margin:10px auto 0;animation:drop 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.dots{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:6;display:grid;gap:8px}
+.dots i{width:5px;height:5px;border-radius:50%;background:#C9C9CE;transition:background .3s,transform .3s}
+.dots i.on{background:var(--ink);transform:scale(1.4)}
+</style>
+<div class="story" id="story">
+  <div class="stage" id="stage">
+    <div class="cards" id="cards"></div>
+    <div class="hls" id="hls"></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="hint" id="hint">往下滑</div>
+  </div>
+</div>
+
+<!-- ===== 資訊區 ===== -->
+<style>
+.info{position:relative;z-index:2;background:var(--bg);padding:24px 14px 0}
+.blk{max-width:720px;margin:0 auto 14px;background:var(--card);border-radius:28px;padding:40px 24px}
+.h2{font-weight:500;font-size:clamp(40px,11vw,72px);line-height:.95;letter-spacing:-.04em}
+.h2 .p{color:var(--soft)}
+.lab{font-size:12px;color:var(--soft);font-weight:500}
+.lead{font-size:15px;line-height:1.85;margin-top:18px;color:#3A3A3C;font-weight:400}
+.fam{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.fam div{background:var(--bg);border-radius:18px;padding:18px 16px}
+.fam small{display:block;font-size:12px;color:var(--soft);font-weight:400;line-height:1.6}
+.fam b{display:block;font-size:22px;font-weight:500;letter-spacing:.04em;margin-top:6px}
+</style>
+<main class="info">
+
+<section class="blk" aria-labelledby="t1">
+  <p class="lab">Invitation</p>
+  <h2 class="h2" id="t1" style="margin-top:10px">Join us<span class="p">.</span></h2>
+  <div class="fam">
+    <div><small>父親 徐榮利<br>母親 黃素美 之子</small><b>徐子軒</b></div>
+    <div><small>父親 王志賢<br>母親 鍾慧娟 之女</small><b>王湘儀</b></div>
+  </div>
+</section>
+
+<!-- 日期 -->
+<style>
+.date-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}
+.date-row .h2{font-size:clamp(60px,19vw,128px)}
+.date-row p{font-size:14px;line-height:1.7;color:#3A3A3C;font-weight:400;padding-bottom:8px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:30px;row-gap:4px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+.cal span{height:38px;display:flex;align-items:center;justify-content:center}
+.cal .dw{font-size:11px;color:var(--soft)}
+.cal .o{position:relative;color:#fff;z-index:0}
+.cal .o::before{content:"";position:absolute;width:36px;height:36px;border-radius:50%;background:var(--or);z-index:-1}
+.tint-b{background:var(--skyt)}
+.tint-b .cd>div{background:#fff}
+.tint-b .h2{color:var(--blue)}
+.cal .x{color:#B5B5BA}
+.cd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:26px}
+.cd>div{background:var(--bg);border-radius:18px;padding:16px 14px}
+.odo{display:flex;font-weight:500;font-size:clamp(34px,10vw,56px);line-height:1;height:1em;overflow:hidden}
+.odo .col{flex:none;display:flex;flex-direction:column;transition:transform 1.6s cubic-bezier(.65,0,.15,1)}
+.odo .col span{height:1em}
+.cd small{display:block;font-size:12px;color:var(--soft);margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+</style>
+<section class="blk tint-b" aria-labelledby="t2">
+  <p class="lab">Date</p>
+  <div class="date-row">
+    <h2 class="h2" id="t2">06.12</h2>
+    <p>2027 星期六<br>11:30 迎賓<br>12:00 開席</p>
+  </div>
+  <div class="cal" id="cal" aria-label="2027 年 6 月月曆，12 日為婚禮"></div>
+  <div class="cd" id="cd">
+    <div><div class="odo" id="oD"></div><small>天</small></div>
+    <div><div class="odo" id="oH"></div><small>小時</small></div>
+    <div><div class="odo" id="oM"></div><small>分鐘</small></div>
+  </div>
+  <div class="acts">
+    <a class="btn" id="gcal" target="_blank" rel="noopener">加入 Google 日曆</a>
+    <a class="btn ghost" id="ics" href="https://chrisandlina.github.io/wedding.ics">加入 iPhone 行事曆</a>
+  </div>
+</section>
+
+<!-- 地點 -->
+<style>
+.addr{font-size:14px;color:#3A3A3C;font-weight:400;margin-top:14px;line-height:1.8}
+.tr{margin-top:26px}
+.tr details{border-top:1px solid var(--line)}
+.tr-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;font-size:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tr-row b{font-weight:500}
+.tr-row span{font-size:14px;color:#3A3A3C;font-weight:400}
+.tr summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:16px;font-weight:500}
+.tr summary::-webkit-details-marker{display:none}
+.tr summary::after{content:"";width:12px;height:12px;background:linear-gradient(var(--ink),var(--ink)) center/12px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 12px no-repeat;transition:transform .35s}
+.tr details[open] summary::after{transform:rotate(45deg)}
+.tr p{display:grid;grid-template-columns:5.2em 1fr;gap:8px;font-size:14px;font-weight:400;color:#3A3A3C;line-height:1.75;padding-bottom:10px}
+.tr p:last-child{padding-bottom:18px}
+.tr p span{color:var(--soft)}
+.tint-p{background:var(--peach)}
+.tint-p .h2{color:#8A3E12}
+.tint-p .tr details,.tint-p .tr-row{border-color:#EBCDB8!important}
+.walk{margin-top:22px;background:rgba(255,255,255,.7);border-radius:18px;padding:16px 18px;font-size:14px;font-weight:400;line-height:1.8;color:#3A3A3C}
+</style>
+<section class="blk tint-p" aria-labelledby="t3">
+  <p class="lab">Location</p>
+  <h2 class="h2" id="t3" style="margin-top:10px">川門子</h2>
+  <p class="addr">桃園市蘆竹區南竹路二段156-2號</p>
+  <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%B7%9D%E9%96%80%E5%AD%90%20%E6%A1%83%E5%9C%92%E5%B8%82%E8%98%86%E7%AB%B9%E5%8D%80%E5%8D%97%E7%AB%B9%E8%B7%AF%E4%BA%8C%E6%AE%B5156-2%E8%99%9F">打開 Google 地圖</a></div>
+  <div class="tr" id="tr"></div>
+</section>
+
+<!-- 回覆 -->
+<style>
+.rsvp{background:var(--card);color:var(--ink)}
+.rsvp .lab{color:var(--soft)}
+.rsvp .h2 .p{color:var(--or)}
+.rsvp .lead{color:#3A3A3C}
+form{display:grid;gap:18px;margin-top:28px}
+.f{display:grid;gap:8px;font-size:13px;color:var(--soft)}
+.f input,.f select,.f textarea{font:500 16px var(--f);color:var(--ink);background:var(--bg);border:0;border-radius:14px;padding:14px 16px;width:100%}
+.f textarea{min-height:90px;resize:vertical}
+.f select{appearance:none;-webkit-appearance:none}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--or);outline-offset:0}
+fieldset{border:0}
+legend{font-size:13px;color:var(--soft);margin-bottom:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg input{position:absolute;opacity:0}
+.seg label{min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--bg);font-size:15px;cursor:pointer}
+.seg input:checked+label{background:var(--or);color:#fff}
+.seg input:focus-visible+label{outline:2px solid var(--or);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tally{font-size:14px;color:#B45A1C;background:#FDF0E6;border-radius:14px;padding:12px 16px}
+.tally.err{color:#FF9F7A}
+.yes{display:grid;gap:18px}
+.yes[hidden]{display:none}
+.msg{font-size:14px;min-height:1.2em;color:var(--ink)}
+.msg.err{color:#C2410C}
+.rsvp .btn{background:var(--or);color:#fff;justify-self:start;min-width:150px}
+</style>
+<section class="blk rsvp" id="rsvp" aria-labelledby="t4">
+  <p class="lab">RSVP</p>
+  <h2 class="h2" id="t4" style="margin-top:10px">Will you come<span class="p">?</span></h2>
+  <p class="lead">為了安排座位與餐點，請告訴我們您的出席意願。</p>
+  <form id="form" novalidate>
+    <label class="f">姓名<input name="name" autocomplete="name" required></label>
+    <fieldset>
+      <legend>是否出席</legend>
+      <div class="seg">
+        <input type="radio" id="ay" name="attend" value="出席"><label for="ay">會出席</label>
+        <input type="radio" id="an" name="attend" value="不克出席"><label for="an">無法出席</label>
+      </div>
+    </fieldset>
+    <div class="yes" id="yes">
+      <fieldset>
+        <legend>用餐人數（含您自己）</legend>
+        <div class="two">
+          <label class="f">幾位吃葷<input name="meat" id="meat" type="number" min="0" max="10" value="1" inputmode="numeric"></label>
+          <label class="f">幾位吃素<input name="veg" id="veg" type="number" min="0" max="10" value="0" inputmode="numeric"></label>
+        </div>
+      </fieldset>
+      <p class="tally" id="tally" aria-live="polite">共 1 位出席・葷 1 素 0</p>
+      <label class="f">兒童座椅
+        <select name="kids" id="kids"><option value="0">不需要</option><option value="1">1 張</option><option value="2">2 張</option><option value="3">3 張</option></select>
+      </label>
+    </div>
+    <label class="f">備註（選填，例如飲食禁忌）<textarea name="note" id="note"></textarea></label>
+    <p class="msg" id="msg" role="status"></p>
+    <button class="btn" type="submit" id="send">送出回覆</button>
+  </form>
+</section>
+
+<!-- 祝福留言 -->
+<style>
+.gbk{background:#E6EEE1;overflow:hidden;padding-left:0;padding-right:0}
+.gbk>.pad{padding:0 24px}
+.gb-big{font-weight:500;font-size:clamp(44px,13vw,96px);line-height:1;letter-spacing:-.045em;color:#2F4A2A;margin-top:10px}
+.gb-big .ln{display:block;white-space:nowrap}
+.gb-big .pr{color:#8FA889}
+.gb-big .roll{height:1.1em}
+.gb-big .roll i{color:#2F4A2A;padding-top:.04em}
+.gb-meta{display:flex;align-items:baseline;gap:8px;margin-top:22px;color:#4E6448;font-size:14px}
+.gb-meta .odo{font-size:34px;color:#2F4A2A}
+.mq{margin-top:26px;display:grid;gap:12px;outline:none}
+.mq-row{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;gap:12px;width:max-content;padding:10px 0;animation:mq var(--dur,40s) linear infinite}
+.mq-row.rev .mq-track{animation-direction:reverse}
+.mq.hold .mq-track,.mq:hover .mq-track,.mq:focus-within .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.wish{flex:none;width:220px;min-height:150px;border-radius:18px;padding:18px 16px 14px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;transform:rotate(var(--r,0deg));box-shadow:0 6px 18px rgba(47,74,42,.08)}
+.wish p{font-size:14px;line-height:1.7;font-weight:400;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap}
+.wish footer{display:flex;justify-content:space-between;gap:8px;margin-top:12px;font-size:12px}
+.wish footer span{color:var(--soft)}
+.wish.c1{background:#FBEADF}.wish.c2{background:#E7EEF8}.wish.c3{background:#FFF6E3}
+.mq-empty{margin:26px 24px 0;background:rgba(255,255,255,.7);border-radius:20px;padding:26px 20px;font-size:14px;color:#4E6448;text-align:center}
+.gb-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.gb-tools small{font-size:12px;color:#4E6448}
+.gb-all{display:grid;gap:10px;margin-top:16px;max-height:60vh;overflow:auto;padding-right:4px}
+.gb-all[hidden]{display:none}
+.gb-all .wish{width:auto;min-height:0;transform:none;box-shadow:none}
+.gb-all .wish p{-webkit-line-clamp:unset;display:block}
+.gb-form{display:grid;gap:12px;margin-top:26px;padding-bottom:26px;border-bottom:1px solid rgba(47,74,42,.15)}
+.gb-form label{display:grid;gap:8px;font-size:13px;color:#4E6448}
+.gb-form input,.gb-form textarea{font:500 16px var(--f);color:var(--ink);background:#fff;border:0;border-radius:14px;padding:14px 16px;width:100%}
+.gb-form textarea{min-height:110px;resize:vertical}
+.gb-form input:focus,.gb-form textarea:focus{outline:2px solid #2F4A2A;outline-offset:0}
+.gb-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gb-row small{font-size:12px;color:#4E6448}
+.gb-msg{font-size:13px;color:#4E6448;min-height:1.2em}
+.gb-msg.err{color:#C2410C}
+@media (prefers-reduced-motion:reduce){.mq-row{overflow-x:auto;-webkit-mask:none;mask:none}.mq-track{width:auto}}
+</style>
+<section class="blk gbk" id="wish" aria-labelledby="t5">
+  <div class="pad">
+    <p class="lab">Guestbook</p>
+    <h2 class="gb-big" id="t5" aria-label="Leave a wish"><span class="ln">Leave a</span><span class="ln" aria-hidden="true"><span class="pr">(<span class="roll" id="gbRoll"></span>)</span></span></h2>
+    <form class="gb-form" id="gbForm" novalidate>
+      <label>你的名字或綽號（選填）<input id="gbName" maxlength="20" placeholder="匿名" autocomplete="nickname"></label>
+      <label>祝福<textarea id="gbText" maxlength="300" required></textarea></label>
+      <div class="gb-row">
+        <button class="btn" type="submit" id="gbSend">送出祝福</button>
+        <small id="gbCount">0 / 300</small>
+      </div>
+      <p class="gb-msg" id="gbMsg" role="status"></p>
+    </form>
+    <p class="gb-meta"><span class="odo" id="gbOdo" aria-hidden="true"></span><span id="gbNLabel">則祝福</span></p>
+  </div>
+  <div class="mq" id="mq" tabindex="0" aria-label="祝福留言跑馬燈，按住可暫停"></div>
+  <div class="pad">
+    <div class="gb-tools">
+      <small id="gbHint">按住卡片可以暫停</small>
+      <button class="btn ghost" type="button" id="gbAllBtn" aria-expanded="false" aria-controls="gbAll">看全部祝福</button>
+    </div>
+    <div class="gb-all" id="gbAll" hidden></div>
+  </div>
+</section>
+</main>
+
+<!-- ===== 頁尾 ===== -->
+<style>
+.foot{background:#000;color:#F5F5F7;padding:90px 18px calc(40px + env(safe-area-inset-bottom));text-align:center;margin-top:-14px;border-radius:28px 28px 0 0;position:relative;z-index:1}
+.foot .big{font-size:clamp(52px,15vw,120px)}
+.foot .roll i{color:var(--or)}
+.foot .pr{color:#6E6E73}
+.foot p{font-size:13px;color:#86868B;margin-top:40px}
+</style>
+<footer class="foot">
+  <p class="big" aria-label="See you soon"><span class="ln">See you</span><span class="ln"><span class="pr">(<span class="roll" id="footRoll"></span>)</span></span></p>
+  <p>徐子軒 &amp; 王湘儀 · 2027.06.12 · 川門子</p>
+</footer>
+
+<audio id="bgm" loop preload="none"></audio>
+
+<script>
+{
+/* ============ 設定：之後只要改這裡 ============ */
+const CONFIG = {
+  photos: [],          // 照片網址（建議 10 張），例如 ["p1.jpg","p2.jpg"]
+  music: "",           // 背景音樂 mp3 網址；留空就不顯示音樂鍵
+  api: "https://script.google.com/macros/s/AKfycbzjIDfzsn6DQzh4yNT1tRzE6OR14n7PwWkwxsYhsaApmx4fZ-Q12U0V3Z91Ou5vYPhX/exec", // 試算表後台
+};
+/* ============================================ */
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+const clamp = (v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp = (a,b,t)=>a+(b-a)*t;
+const ease = t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+/* ---- 讀取畫面 ---- */
+const loader = $("loader"), ld = $("ld");
+const t0 = performance.now(), dur = reduce ? 1 : 2600;
+(function count(now){
+  const p = clamp((now - t0)/dur);
+  ld.textContent = Math.round(ease(p)*612);
+  if(p<1) requestAnimationFrame(count);
+  else { ld.textContent = "6.12"; ld.classList.add("land"); setTimeout(finishLoad, reduce ? 0 : 600); }
+})(t0);
+function finishLoad(){ if(loader.classList.contains("done")) return; ld.textContent = "6.12"; loader.classList.add("done"); start(); }
+setTimeout(finishLoad, dur + 1900);
+
+/* ---- 場景文字 ---- */
+const scenes = [
+  {pos:"mid", lines:["Together","already,","now make it","(#)"], words:["official","forever","6.12"], sub:"徐子軒 &amp; 王湘儀<br>誠摯邀請您參加我們的婚禮"},
+  {pos:"up",  lines:["It started","with (#)"], words:["music"], sub:""},
+  {pos:"up",  lines:["Save the","(#)"], words:["date","6.12","lunch"], sub:"2027.06.12 星期六<br>11:30 迎賓 · 12:00 開席"},
+  {pos:"up",  lines:["See you at","(#)"], words:["川門子"], sub:""},
+  {pos:"up",  lines:["Will you","(#)?"], words:["join us"], sub:"往下看日期、交通，並回覆出席"}
+];
+$("hls").innerHTML = scenes.map((s,i)=>{
+  let d = 0;
+  const ln = s.lines.map(line=>{
+    const html = [...line].map(c=>{
+      if(c===" ") return " ";
+      if(c==="#") return `<span class="ch" style="--d:${d++}"><span class="roll" data-w="${i}"></span></span>`;
+      return `<span class="ch" style="--d:${d++}">${c}</span>`;
+    }).join("");
+    return `<span class="ln">${html}</span>`;
+  }).join("");
+  return `<div class="hl ${s.pos}" data-i="${i}" aria-hidden="${i?"true":"false"}"><p class="big">${ln}</p><p class="sub">${s.sub}</p></div>`;
+}).join("");
+const hls = [...document.querySelectorAll(".hl")];
+$("dots").innerHTML = scenes.map(()=>"<i></i>").join("");
+const dots = [...$("dots").children];
+
+/* 括號裡的滾動字 */
+function makeRoll(el, words){
+  el.innerHTML = words.map(w=>`<i>${w}</i>`).join("");
+  const it = [...el.children]; let k = 0; it[0].classList.add("in");
+  if(words.length < 2 || reduce) return;
+  setInterval(()=>{
+    const a = it[k]; k = (k+1)%it.length; const b = it[k];
+    a.classList.remove("in"); a.classList.add("out");
+    b.classList.remove("out"); void b.offsetWidth; b.classList.add("in");
+    setTimeout(()=>{ a.style.transition = "none"; a.classList.remove("out"); void a.offsetWidth; a.style.transition = ""; }, 900);
+  }, 2200);
+}
+document.querySelectorAll(".roll[data-w]").forEach(el=>makeRoll(el, scenes[+el.dataset.w].words));
+makeRoll($("footRoll"), ["6.12","soon","there"]);
+
+/* ---- 照片卡片 ---- */
+const N = 10;
+const colors = ["#E9B8A0","#A9BFD9","#D8CBB6","#B7C7B0","#C9B6D3","#F0C77A","#9FB3C8","#E3A27F","#C4D2DC","#D9B5B0"];
+$("cards").innerHTML = Array.from({length:N},(_,i)=>{
+  const src = CONFIG.photos[i % (CONFIG.photos.length||1)];
+  return `<div class="card">${src?`<img src="${src}" alt="">`:`<div class="ph" style="--c:${colors[i]}"><em>photo ${String(i+1).padStart(2,"0")}</em></div>`}</div>`;
+}).join("");
+const cards = [...document.querySelectorAll(".card")];
+const field = [[-.36,-.34,-120],[.33,-.38,60],[-.05,-.42,-300],[.4,-.05,-200],[-.42,.02,80],[.12,.36,-60],[-.3,.38,-260],[.36,.34,120],[-.15,.12,-420],[.18,-.16,-520]];
+
+let W=0,H=0,cw=0,chh=0;
+function measure(){ W = innerWidth; H = innerHeight; $("stage").style.perspective = (W<700 ? 650 : 1100) + "px"; cw = clamp(W*.25,88,190); chh = cw*1.3; cards.forEach(c=>{c.style.width=cw+"px";c.style.height=chh+"px";}); }
+
+// 每個排列回傳 [x, y, z, rotY, rotZ, scale, opacity]
+const L = [
+  (i,t)=>{ const [fx,fy,z]=field[i]; return [fx*W*1.05, fy*H + Math.sin(t*.6+i)*10, z, 0, (i%2?6:-6)+Math.sin(t*.4+i)*3, 1, 1]; },
+  (i,t)=>{ const g=cw*1.12, tot=g*N; let x=((i*g - t*38) % tot + tot) % tot - tot/2 + g/2; return [x, H*.17, 0, 0, 0, 1, 1]; },
+  (i,t)=>{ const m=W<700, R=m ? W*.4 : cw*2.05, a=i/N*Math.PI*2 + t*.32; const dg=((a*180/Math.PI)%360+540)%360-180;
+           // 手機上把環縮小、稍微從上方俯看，才看得出是一個圓
+           return [Math.sin(a)*R, H*.15 + Math.cos(a)*R*(m?.5:.16), Math.cos(a)*R - R, dg, 0, m?.72:1, .3 + .7*(Math.cos(a)+1)/2]; },
+  (i,t)=>{ const cols=W<640?3:5, rows=Math.ceil(N/cols), cell=Math.min((W-48)/cols, 150, H*.56/(rows*1.3)), s=cell/cw*.9, r=Math.floor(i/cols), c=i%cols;
+           return [(c-(cols-1)/2)*cell, H*.19 + (r-(rows-1)/2)*cell*1.3 + Math.sin(t*1.2 + c*.6 + r*.4)*4, 0, 0, 0, s, 1]; },
+  (i,t)=>{ const k=N-1-i; return [Math.sin(i*1.7)*10, H*.17 + Math.cos(i*1.3)*8 - k*2, -k*4, 0, (i-N/2)*2.4, 1.25, 1]; }
+];
+const S = L.length;
+
+const story = $("story"), hint = $("hint");
+story.style.height = (S*100 + 40) + "svh";
+let active = -1, tStart = 0;
+function frame(now){
+  const t = reduce ? 0 : (now - tStart)/1000;
+  const r = story.getBoundingClientRect();
+  const span = story.offsetHeight - H;
+  const pos = clamp(-r.top / span) * (S - 1 + .4);   // 0 … S-0.6
+  const idx = Math.min(S-1, Math.floor(pos));
+  const f = idx >= S-1 ? 0 : ease(clamp((pos - idx - .3)/.7));
+  for(let i=0;i<N;i++){
+    const a = L[idx](i,t), b = L[Math.min(S-1,idx+1)](i,t);
+    const v = a.map((x,j)=>lerp(x,b[j],f));
+    // 環狀時讓角度連續
+    cards[i].style.transform = `translate(-50%,-50%) translate3d(${v[0]}px,${v[1]}px,${v[2]}px) rotateY(${v[3]}deg) rotateZ(${v[4]}deg) scale(${v[5]})`;
+    cards[i].style.opacity = v[6];
+  }
+  const cur = f > .5 ? idx+1 : idx;
+  if(cur !== active){
+    active = cur;
+    hls.forEach((h,i)=>{ h.classList.toggle("on", i===cur); h.classList.toggle("past", i<cur); h.setAttribute("aria-hidden", i===cur?"false":"true"); });
+    dots.forEach((d,i)=>d.classList.toggle("on", i===cur));
+  }
+  hint.style.opacity = pos > .15 ? 0 : 1;
+  if(!reduce) requestAnimationFrame(frame);
+}
+function start(){
+  measure(); tStart = performance.now();
+  requestAnimationFrame(frame);
+  if(reduce) addEventListener("scroll", ()=>requestAnimationFrame(frame), {passive:true});
+}
+addEventListener("resize", measure);
+measure();
+// 讀取畫面結束前先排好第一幕
+requestAnimationFrame(frame);
+
+/* ---- 月曆：2027/6/1 是星期二 ---- */
+$("cal").innerHTML = ["日","一","二","三","四","五","六"].map(d=>`<span class="dw">${d}</span>`).join("")
+  + "<span></span><span></span>"
+  + Array.from({length:30},(_,i)=>`<span class="${i+1===12?"o":""}">${i+1}</span>`).join("");
+
+/* ---- 里程表倒數 ---- */
+function odo(el, str){
+  if(el.children.length !== str.length)
+    el.innerHTML = [...str].map(()=>`<div class="col">${[...Array(10)].map((_,n)=>`<span>${n}</span>`).join("")}</div>`).join("");
+  [...str].forEach((c,i)=>el.children[i].style.transform = `translateY(${-c}em)`);
+}
+const target = new Date("2027-06-12T11:30:00+08:00");
+function tick(){
+  let ms = Math.max(0, target - Date.now());
+  const d = Math.floor(ms/864e5); ms -= d*864e5;
+  const h = Math.floor(ms/36e5); ms -= h*36e5;
+  const m = Math.floor(ms/6e4);
+  odo($("oD"), String(d)); odo($("oH"), String(h).padStart(2,"0")); odo($("oM"), String(m).padStart(2,"0"));
+}
+odo($("oD"),"000"); odo($("oH"),"00"); odo($("oM"),"00");
+const cdObs = new IntersectionObserver(es=>{ if(es[0].isIntersecting){ tick(); setInterval(tick,30000); cdObs.disconnect(); } },{threshold:.4});
+cdObs.observe($("cd"));
+
+/* ---- 行事曆 ---- */
+const ev = {t:"Chris & Lina 婚宴", d:"11:30 迎賓、12:00 開席。餐廳旁設有停車場。", l:"川門子 桃園市蘆竹區南竹路二段156-2號"};
+$("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(ev.t)
+  +"&dates=20270612T033000Z/20270612T070000Z&details="+encodeURIComponent(ev.d)+"&location="+encodeURIComponent(ev.l);
+// iPhone：直接連到網站上的 .ics 檔，Safari 會跳出「加入行事曆」
+// 在 LINE 內建瀏覽器裡改用 Safari 開啟，LINE 自己的瀏覽器不支援加入行事曆
+if(/\bLine\//i.test(navigator.userAgent)) $("ics").href += "?openExternalBrowser=1";
+
+/* ---- 交通 ---- */
+const routes = [
+  ["從台北出發", [["公車","民權西路站或圓山站搭 5250A（往竹圍），在「南順一街口」下車，往前走約 2 分鐘到南竹路左轉，川門子就在右手邊。"]]],
+  ["高鐵桃園站", [["計程車","約 15 分鐘。"],["大眾運輸","轉機場捷運到坑口站，再搭 GR 公車（往捷運坑口站），在「南順一街口」下車，往前走約 2 分鐘到南竹路左轉，川門子就在右手邊。"]]],
+  ["台鐵桃園站", [["計程車","約 25 分鐘。"],["公車","搭 GR（往捷運坑口站）或 106（往南崁），在「南順一街口」下車，往前走約 2 分鐘到南竹路左轉，川門子就在右手邊。"]]],
+  ["機場捷運", [["坑口站","轉搭 GR 公車（往捷運坑口站），在「南順一街口」下車，往前走約 2 分鐘到南竹路左轉，川門子就在右手邊。"],["山鼻站","搭計程車約 20 分鐘。"]]],
+  ["國道客運（經國轉運站）", [["計程車","約 15 分鐘。"],["公車","搭 GR（往坑口方向）或 106（往南崁），在「南順一街口」下車，往前走約 2 分鐘到南竹路左轉，川門子就在右手邊。"]]]
+];
+$("tr").innerHTML = routes.map(([t,ls])=>`<details><summary>${t}</summary>${ls.map(([a,b])=>`<p><span>${a}</span>${b}</p>`).join("")}</details>`).join("") + `<div class="tr-row"><b>開車</b><span>餐廳旁設有停車場</span></div>`;
+
+/* ---- 後端：放在 Google Apps Script 時會寫進試算表 ---- */
+const INGAS = typeof google !== "undefined" && google.script && google.script.run;
+// 只有放在正式網址（https）時才連到試算表；本機測試檔（file://）一律不寫入
+const USEAPI = !INGAS && !!CONFIG.api && !window.claude && location.protocol === "https:";
+const GAS = INGAS || USEAPI;
+async function api(fn, arg){
+  if(fn === "getWishes"){
+    const r = await (await fetch(CONFIG.api + "?action=wishes")).json();
+    if(!r.ok) throw new Error(r.error); return r.wishes;
+  }
+  const action = fn === "submitRsvp" ? "rsvp" : "wish";
+  const r = await (await fetch(CONFIG.api, {method:"POST", body: JSON.stringify({action, data: arg})})).json();
+  if(!r.ok) throw new Error(r.error);
+  return action === "wish" ? r.wishes : r.result;
+}
+const server = (fn, arg) => USEAPI ? api(fn, arg) : new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](arg));
+
+/* ---- 回覆 ---- */
+$("form").addEventListener("change", e=>{ if(e.target.name==="attend") $("yes").hidden = e.target.value==="不克出席"; });
+const num = id => Math.max(0, parseInt($(id).value, 10) || 0);
+function updateTally(){
+  const m = num("meat"), v = num("veg"), t = m + v;
+  $("tally").textContent = t ? `共 ${t} 位出席・葷 ${m} 素 ${v}` : "請至少填 1 位吃葷或吃素";
+  $("tally").classList.toggle("err", !t);
+}
+$("meat").addEventListener("input", updateTally);
+$("veg").addEventListener("input", updateTally);
+$("form").addEventListener("submit", async e=>{
+  e.preventDefault();
+  updateTally();
+  const fd = new FormData(e.target), msg = $("msg"), btn = $("send");
+  const name = String(fd.get("name")||"").trim(), attend = fd.get("attend");
+  if(!name || !attend){ msg.className="msg err"; msg.textContent="請填寫姓名，並選擇是否出席。"; return; }
+  const yes = attend === "出席";
+  if(yes && !num("meat") && !num("veg")){ msg.className="msg err"; msg.textContent="請填寫幾位吃葷、幾位吃素，至少 1 位。"; return; }
+  const data = { name, attend, meat: yes?num("meat"):0, veg: yes?num("veg"):0, kids: yes?Number($("kids").value):0, note: String(fd.get("note")||"").trim() };
+  btn.disabled = true; btn.textContent = "送出中…";
+  try{
+    if(GAS) await server("submitRsvp", data);
+    msg.className = "msg";
+    msg.textContent = (yes ? `收到了！共 ${data.meat+data.veg} 位（葷 ${data.meat}、素 ${data.veg}），6 月 12 日見。` : "收到了，謝謝您的祝福。") + (GAS ? "" : "（預覽模式，尚未記錄）");
+    btn.textContent = "已送出";
+  }catch{
+    msg.className = "msg err"; msg.textContent = "沒有送出成功，請檢查網路後再試一次。";
+    btn.disabled = false; btn.textContent = "送出回覆";
+  }
+});
+
+/* ---- 祝福留言 ---- */
+const gbMsg = $("gbMsg"), gbSend = $("gbSend"), mq = $("mq"), gbAll = $("gbAll");
+let gbDb = null, gbLocal = [], gbTimer = 0, gbSig = "";
+makeRoll($("gbRoll"), ["wish","note","cheer"]);
+odo($("gbOdo"), "0");
+const fmt = ms => { const d = new Date(ms); return `${d.getMonth()+1}月${d.getDate()}日`; };
+function wishCard(w, i, tilt){
+  const card = document.createElement("article");
+  card.className = "wish" + (i%4 ? " c"+(i%4) : "");
+  if(tilt) card.style.setProperty("--r", (((i*37)%7)-3)*0.6 + "deg");
+  const p = document.createElement("p"); p.textContent = String(w.text||"");
+  const f = document.createElement("footer");
+  const n = document.createElement("b"); n.textContent = String(w.name||"").trim() || "匿名";
+  const t = document.createElement("span"); t.textContent = typeof w.at==="number" && w.at ? fmt(w.at) : "";
+  f.append(n,t); card.append(p,f); return card;
+}
+function renderWishes(items){
+  const sig = JSON.stringify(items.map(w=>[w.at,w.text]));
+  if(sig === gbSig) return; gbSig = sig;
+  odo($("gbOdo"), String(items.length));
+  mq.textContent = ""; gbAll.textContent = "";
+  $("gbAllBtn").hidden = items.length < 2; $("gbHint").hidden = !items.length;
+  if(!items.length){
+    const e = document.createElement("div"); e.className = "mq-empty";
+    e.textContent = "還沒有人留言，你的祝福會第一個出現在這裡。"; mq.append(e); return;
+  }
+  items.forEach((w,i)=>gbAll.append(wishCard(w,i,false)));
+  // 一律兩排：留言夠多時交錯分配，只有一則時兩排都放它
+  const rows = items.length >= 2 ? [items.filter((_,i)=>i%2===0), items.filter((_,i)=>i%2===1)] : [items, items];
+  rows.forEach((list, r)=>{
+    let fill = list.slice(); while(fill.length < 6) fill = fill.concat(list);
+    const row = document.createElement("div"); row.className = "mq-row" + (r ? "" : " rev");  // 第一排往右、第二排往左
+    const track = document.createElement("div"); track.className = "mq-track";
+    track.style.setProperty("--dur", Math.max(24, fill.length*6) + "s");
+    [...fill, ...fill].forEach((w,i)=>{ const c = wishCard(w, i + r*2, true); if(i >= fill.length) c.setAttribute("aria-hidden","true"); track.append(c); });
+    row.append(track); mq.append(row);
+  });
+}
+mq.addEventListener("pointerdown", ()=>mq.classList.add("hold"));
+["pointerup","pointercancel","pointerleave"].forEach(ev=>mq.addEventListener(ev, ()=>mq.classList.remove("hold")));
+$("gbAllBtn").addEventListener("click", e=>{
+  gbAll.hidden = !gbAll.hidden;
+  e.currentTarget.setAttribute("aria-expanded", String(!gbAll.hidden));
+  e.currentTarget.textContent = gbAll.hidden ? "看全部祝福" : "收起";
+});
+$("gbText").addEventListener("input", e=>{ $("gbCount").textContent = `${e.target.value.length} / 300`; });
+
+function localMode(){
+  gbDb = null; clearTimeout(gbTimer);
+  renderWishes(gbLocal);
+  gbMsg.className = "gb-msg"; gbMsg.textContent = "預覽模式：留言只會顯示在這個畫面，重新整理後就不見。";
+}
+async function gasLoad(){ try{ renderWishes(await server("getWishes")); }catch{ gbMsg.className="gb-msg err"; gbMsg.textContent="留言暫時無法讀取。"; } }
+if(GAS){ gasLoad(); setInterval(gasLoad, 30000); }
+else (async ()=>{
+  const db = window.claude && window.claude.use ? await window.claude.use("db").catch(()=>null) : null;
+  if(!db){ localMode(); return; }
+  gbDb = db;
+  gbTimer = setTimeout(()=>{ gbMsg.className="gb-msg"; gbMsg.textContent = "暫時讀不到留言，請稍後再看。"; }, 10000);
+  db.collection("wishes").orderBy("at","desc").limit(200).onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){ clearTimeout(gbTimer); if(gbMsg.textContent.startsWith("暫時")) gbMsg.textContent=""; }
+    renderWishes(snap.docs.map(d=>d.data()||{}));
+  }, ()=>{ clearTimeout(gbTimer); gbMsg.className="gb-msg err"; gbMsg.textContent = "留言暫時無法讀取。"; });
+})();
+if(!GAS && !window.claude) localMode();
+
+$("gbForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const name = $("gbName").value.trim().slice(0,20);
+  const text = $("gbText").value.trim().slice(0,300);
+  if(!text){ gbMsg.className="gb-msg err"; gbMsg.textContent="請寫下你的祝福。"; return; }
+  const item = {name, text, at: Date.now()};
+  gbSend.disabled = true; gbSend.textContent = "送出中…";
+  try{
+    if(GAS) renderWishes(await server("addWish", {name, text}));
+    else if(gbDb) await gbDb.collection("wishes").add(item);
+    else { gbLocal.unshift(item); renderWishes(gbLocal); }
+    $("gbText").value = ""; $("gbCount").textContent = "0 / 300";
+    gbMsg.className = "gb-msg"; gbMsg.textContent = "收到你的祝福了，謝謝！";
+  }catch(err){
+    gbMsg.className = "gb-msg err";
+    gbMsg.textContent = err && err.code==="invalid_argument" ? "你目前的權限只能閱讀留言，無法送出。" : "沒有送出成功，請再試一次。";
+  }finally{
+    gbSend.disabled = false; gbSend.textContent = "送出祝福";
+  }
+});
+
+/* ---- 音樂：賓客第一次碰到畫面就開始播放，右上聲音鍵可開關 ---- */
+if(CONFIG.music){
+  const a = $("bgm"), b = $("snd"); a.src = CONFIG.music; a.preload = "auto"; b.hidden = false;
+  const setUI = on => { b.classList.toggle("on", on); b.setAttribute("aria-label", on ? "關閉音樂" : "播放音樂"); };
+  const play = () => a.play().then(()=>setUI(true)).catch(()=>setUI(false));
+  b.addEventListener("click", ()=>{ if(a.paused) play(); else { a.pause(); setUI(false); } });
+  const kick = e => {
+    ["pointerdown","touchend","click","keydown"].forEach(t=>removeEventListener(t, kick, true));
+    if(e.target && e.target.closest && e.target.closest("#snd")) return;  // 直接按聲音鍵就交給按鈕處理
+    if(a.paused) play();
+  };
+  ["pointerdown","touchend","click","keydown"].forEach(t=>addEventListener(t, kick, true));
+}
+}
+</script>
+</body>
 </html>
