@@ -364,10 +364,10 @@ const t0 = performance.now(), dur = reduce ? 1 : 2600;
   const p = clamp((now - t0)/dur);
   ld.textContent = Math.round(ease(p)*612);
   if(p<1) requestAnimationFrame(count);
-  else { ld.textContent = "6.12"; ld.classList.add("land"); setTimeout(finishLoad, reduce ? 0 : 1500); }
+  else { ld.textContent = "6.12"; ld.classList.add("land"); setTimeout(finishLoad, reduce ? 0 : 600); }
 })(t0);
 function finishLoad(){ if(loader.classList.contains("done")) return; ld.textContent = "6.12"; loader.classList.add("done"); start(); }
-setTimeout(finishLoad, dur + 2800);
+setTimeout(finishLoad, dur + 1900);
 
 /* ---- 場景文字 ---- */
 const scenes = [
